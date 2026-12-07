@@ -111,6 +111,10 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); pa
 .tabs button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
 
 .catalog { display: grid; gap: 8px; }
+.catalog-entry > .fw { width: 100%; }
+.firmware-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.firmware-links a { border: 1px solid currentColor; padding: 3px 8px; text-decoration: none; }
+.firmware-links a:hover { text-decoration: underline; }
 .fw {
   display: grid;
   grid-template-columns: 1fr auto;

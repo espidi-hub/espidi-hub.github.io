@@ -22,7 +22,11 @@
       "displayProfiles": [
         32,
         64
-      ]
+      ],
+      "manual": {
+        "en": "MANUAL.md",
+        "ru": "MANUAL.ru.md"
+      }
     },
     {
       "id": "trajectories",
@@ -49,7 +53,8 @@
       "displayProfiles": [
         32,
         64
-      ]
+      ],
+      "manual": "MANUAL.md"
     },
     {
       "id": "maze",
@@ -76,7 +81,11 @@
       "displayProfiles": [
         32,
         64
-      ]
+      ],
+      "manual": {
+        "en": "README.md",
+        "ru": "README.ru.md"
+      }
     },
     {
       "id": "template",
@@ -103,7 +112,8 @@
       "displayProfiles": [
         32,
         64
-      ]
+      ],
+      "manual": "templates/arduino-firmware/README.md"
     },
     {
       "id": "espidi_ex",
@@ -130,7 +140,8 @@
       "displayProfiles": [
         32,
         64
-      ]
+      ],
+      "manual": "docs/manual/ESPidi_manual.pdf"
     }
   ]
 }

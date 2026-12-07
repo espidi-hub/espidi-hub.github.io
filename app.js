@@ -351,6 +351,21 @@ function drawMenu(ctx) {
 // ---------------------------------------------------------------------------
 // Slot cards
 // ---------------------------------------------------------------------------
+function firmwareLinks(source, commit, manual) {
+  if (!source) return "";
+  let spec;
+  try { spec = G.parseSpec(source); } catch { return ""; }
+  const root = `https://github.com/${spec.owner}/${spec.repo}`;
+  const ref = commit || spec.ref || "HEAD";
+  const project = G.webUrl(spec, ref);
+  const path = typeof manual === "string" ? manual : manual?.[getLang()] || manual?.en;
+  const segments = typeof path === "string" ? path.split("/") : [];
+  const valid = segments.length && segments.every(part => part && part !== "." && part !== ".." && !part.includes("\\"));
+  const guide = valid ? `${root}/blob/${encodeURIComponent(ref)}/${segments.map(encodeURIComponent).join("/")}` : `${root}/tree/${encodeURIComponent(ref)}#readme`;
+  return `<div class="firmware-links"><a data-analytics="firmware-repo" href="${esc(project)}" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="${esc(guide)}" target="_blank" rel="noopener">${esc(t("firmware_manual"))} ↗</a></div>`;
+}
+
 function renderSlot(i) {
   const s = state.slots[i];
   const el = document.querySelector(`.slot[data-slot="${i}"]`);
@@ -361,12 +376,12 @@ function renderSlot(i) {
   let body = "";
   if (s.mode === "catalog") {
     body = `<div class="catalog">${state.catalog.map((fw, k) => `
-      <button type="button" class="fw${state.covers.has(k) ? " has-thumb" : ""}" data-pick="${k}" aria-pressed="${s.pick === k}">
+      <div class="catalog-entry"><button type="button" class="fw${state.covers.has(k) ? " has-thumb" : ""}" data-pick="${k}" aria-pressed="${s.pick === k}">
         ${state.covers.has(k) ? `<canvas class="thumb" width="64" height="32" data-thumb="${k}" aria-hidden="true"></canvas>` : ""}
         <span class="name">${esc(fw.name)}<span class="tag ${esc(fw.channel)}">${esc(t(`channel_${fw.channel}`))}</span></span>
         <span class="meta">${esc(fw.version)} · ${fmt(fw.size)}</span>
         <span class="summary">${esc(fw.summary?.[getLang()] || fw.summary?.en || "")}</span>
-      </button>`).join("")}</div>`;
+      </button>${firmwareLinks(fw.source || fw.repo, fw.commit, fw.manual)}</div>`).join("")}</div>`;
   } else if (s.mode === "github") {
     const recent = recentRepos();
     body = `<form class="gh" data-gh-form>
@@ -386,8 +401,8 @@ function renderSlot(i) {
           ${r.cover ? `<canvas class="thumb" width="64" height="32" data-repo-thumb aria-hidden="true"></canvas>` : ""}
           <span class="name">${esc(meta.name)}<span class="tag">github</span></span>
           <span class="meta">${esc(meta.version)} · ${fmt(r.data.length)}</span>
-          <span class="summary">${summary ? `${esc(summary)}<br>` : ""}<a data-analytics="firmware-repo" href="${esc(G.webUrl(r.spec, r.sha))}" target="_blank" rel="noopener">${
-            esc(t("gh_from", { repo: `${r.spec.owner}/${r.spec.repo}`, at: r.sha ? r.sha.slice(0, 7) : r.at }))} ↗</a></span>
+          <span class="summary">${summary ? `${esc(summary)}<br>` : ""}${esc(t("gh_from", { repo: `${r.spec.owner}/${r.spec.repo}`, at: r.sha ? r.sha.slice(0, 7) : r.at }))}</span>
+          ${firmwareLinks(G.formatSpec(r.spec), r.at, m.manual)}
         </div>`;
     }
   } else if (s.mode === "file") {
