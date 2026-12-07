@@ -1,3 +1,0 @@
-ESPidi BreadBoard by Eugene Carlo. Original Gerber ZIP, unchanged, and an SVG preview derived from its top silkscreen, solder mask and drill files.
-https://github.com/EugeneCarlo/ESPidi/blob/7bb0888ed780300907dc0b03245c0cb21e860e2b/PCB/Gerber_ESPidi_BreadBoard_PCB_ESPidi_BreadBoard.zip
-GPL-3.0. See ESPidi-BreadBoard-LICENSE.txt.
